@@ -34,10 +34,14 @@ Boundline and Canon are complementary:
 
 ```mermaid
 graph TD
-    User((User/Agent)) -->|Authored Input| Canon[Canon: Semantic Governance]
-    Canon -->|Governed Packets| Memory[(Project Memory)]
-    Memory -->|Governed Knowledge| Boundline[Boundline: Runtime Delivery]
-    Boundline -->|Execution & Guidance| Delivery(Software Delivery)
+    classDef governance fill:#e8f4f8,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a;
+    classDef execution fill:#f0fdf4,stroke:#10b981,stroke-width:2px,color:#064e3b;
+    classDef user fill:#fffbeb,stroke:#f59e0b,stroke-width:2px,color:#78350f;
+
+    User((User/Agent)):::user -->|Authored Input| Canon[Canon: Semantic Governance]:::governance
+    Canon -->|Governed Packets| Memory[(Project Memory)]:::governance
+    Memory -->|Governed Knowledge| Boundline[Boundline: Runtime Delivery]:::execution
+    Boundline -->|Execution & Guidance| Delivery(Software Delivery):::execution
     
     subgraph Governance Zone
         Canon

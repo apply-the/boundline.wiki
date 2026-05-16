@@ -6,16 +6,19 @@ Boundline is Canon-aware but not Canon-dependent. Most local delivery sessions c
 
 ```mermaid
 graph LR
+    classDef governance fill:#e8f4f8,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a;
+    classDef execution fill:#f0fdf4,stroke:#10b981,stroke-width:2px,color:#064e3b;
+
     subgraph "Boundline (Runtime Orchestration)"
-        B_Session[Session State]
-        B_Plan[Execution & Planning]
-        B_Guardians[Guardians & Guidance]
+        B_Session[Session State]:::execution
+        B_Plan[Execution & Planning]:::execution
+        B_Guardians[Guardians & Guidance]:::execution
     end
 
     subgraph "Canon (Governed Knowledge)"
-        C_Memory[Project Memory]
-        C_Lineage[Lineage & Evidence]
-        C_Auth[Approvals & Authority]
+        C_Memory[Project Memory]:::governance
+        C_Lineage[Lineage & Evidence]:::governance
+        C_Auth[Approvals & Authority]:::governance
     end
 
     C_Memory -.->|Consumes| B_Plan
@@ -94,13 +97,14 @@ Boundline should stop rather than guessing when Canon reports:
 - incompatible authority metadata
 - hard-stop semantics
 
-**Authority-Zoned Councils (0.56.0+)**
-Boundline now consumes Canon `authority-governance-v1` metadata to resolve an explicit governance posture before crossing an acceptance boundary.
-- **Semantic Authority:** Canon provides the `authority_zone`, `change_class`, `intended_persona`, `approval_state`, and `risk`.
-- **Runtime Resolution:** Boundline uses this semantic data to compute an effective control class (`green`, `yellow`, `red`, `restricted`) and assigns a bounded council profile (e.g., `yellow_pair` or `red_five`).
-- **Fail-Closed:** If the Canon contract line is unsupported or required authority fields are missing, Boundline will stop explicitly (`hard_stop`) rather than silently downgrading to an ungoverned path.
+**Authority-Zoned Councils & Adaptive Governance (0.57.0+)**
+Boundline consumes Canon governance semantics to resolve an explicit governance posture before crossing an acceptance boundary.
+- **Semantic Authority:** Canon provides the required `authority-governance-v1` metadata (`authority_zone`, `change_class`, `intended_persona`, `approval_state`, and `risk`).
+- **Adaptive Companion (Optional):** Canon can optionally supply `adaptive-governance-v1` metadata as additive semantic input. Boundline uses this alongside local evidence to compute confidence, trust, and degradation logic locally.
+- **Runtime Resolution:** Boundline uses semantic data to compute an effective control class (`green`, `yellow`, `red`, `restricted`), assigns a bounded council profile, and determines the runtime governance state (`advisory`, `catch`, `rule`, `hook`).
+- **Fail-Closed:** If the required Canon contract line (`authority-governance-v1`) is unsupported or missing, Boundline will stop explicitly (`hard_stop`) rather than silently downgrading to an ungoverned path.
 
-These stops are part of the product model, not failures to be worked around.
+These stops and adaptive graduations are part of the product model, not failures to be worked around.
 
 ## Canon-Default Setup
 

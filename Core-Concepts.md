@@ -6,14 +6,20 @@ Boundline is easiest to understand as a runtime that keeps AI-assisted delivery 
 
 ```mermaid
 graph TD
-    Start[boundline start] --> Capture[boundline capture: Goal & Context]
-    Capture --> Plan[boundline plan: Bounded Action]
-    Plan --> Run[boundline run: Execution]
-    Run --> Status{boundline status}
-    Status -->|Blocked/Findings| Inspect[boundline inspect]
-    Inspect --> Recovery[Recovery/Next Action]
+    classDef start fill:#fef3c7,stroke:#d97706,stroke-width:2px;
+    classDef action fill:#e0f2fe,stroke:#059669,stroke-width:2px;
+    classDef decision fill:#ede9fe,stroke:#0284c7,stroke-width:2px;
+    classDef end_node fill:#dcfce7,stroke:#15803d,stroke-width:2px;
+    classDef recovery fill:#fee2e2,stroke:#b91c1c,stroke-width:2px;
+
+    Start[boundline start]:::start --> Capture[boundline capture: Goal & Context]:::action
+    Capture --> Plan[boundline plan: Bounded Action]:::action
+    Plan --> Run[boundline run: Execution]:::action
+    Run --> Status{boundline status}:::decision
+    Status -->|Blocked/Findings| Inspect[boundline inspect]:::recovery
+    Inspect --> Recovery[Recovery/Next Action]:::recovery
     Recovery --> Plan
-    Status -->|Success| End[Verified Delivery]
+    Status -->|Success| End[Verified Delivery]:::end_node
 ```
 
 ## Bounded Sessions
@@ -98,6 +104,13 @@ Boundline can assemble a **Delivery Council** at critical delivery boundaries (e
 When a Council Guardian emits a **concern** or **blocking finding**, it is not just informational. The producer must explicitly respond (`accepted`, `rejected`, `deferred`) with rationale.
 - Accepting a blocking finding automatically generates remediation work or follow-up tasks within the session.
 - Unresolved blocking findings result in a `hard_stop` or `adjudication_required` state, preventing the work from bypassing governance.
+
+## Control Graduation & Adaptive Governance
+
+Starting from version 0.57.0, Boundline adopts governance progressively rather than enforcing immediate hard-stops for new workspaces. 
+- **Rollout Profiles:** Workspaces progress through maturity levels: `minimal`, `guided`, `governed`, and `strict`.
+- **Runtime States:** Governance operates in distinct states (`advisory`, `catch`, `rule`, `hook`). New or uncalibrated surfaces start in `advisory` mode.
+- **Degradation & Escalation:** If evidence is weak, trust is low, or reviewers are unavailable, Boundline safely degrades (e.g., smaller council, advisory fallback) or escalates explicitly, maintaining traceability rather than silently weakening governance.
 
 ## Traces
 
