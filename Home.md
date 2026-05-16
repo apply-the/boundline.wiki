@@ -1,153 +1,101 @@
-# Boundline
+# Boundline Wiki
 
 ![Boundline - Cognitive Delivery Runtime](https://github.com/apply-the/boundline/blob/main/docs/images/boundline-banner.jpg)
 
-**Boundline is a bounded cognitive runtime for AI-assisted software delivery.**
+Boundline is a bounded cognitive runtime for AI-assisted software delivery. It helps an operator move from an idea or problem statement to planned, executed, reviewed, verified, inspectable work without treating an AI chat transcript as the source of truth.
 
-It helps teams plan, execute, review, verify, trace, and inspect engineering work through explainable orchestration, governance-aware controls, expert packs, guidance, guardian checks, and runtime evidence.
+Use this wiki as the complete operator documentation surface. The repository README remains the fast entry point; the wiki explains the daily workflows, operating model, configuration, integrations, traces, recovery, and Canon boundary in a navigable form.
 
-## What Boundline Is
+## What Boundline Solves
 
-Boundline is the runtime layer for AI-assisted delivery.
+AI can generate code quickly. Boundline focuses on the parts that still need disciplined runtime control:
 
-It owns:
+- declaring what work is in scope
+- assembling credible context
+- planning bounded actions
+- running work through an explicit session
+- activating relevant guidance and guardians
+- preserving evidence, traces, findings, and next actions
+- stopping when context, approval, validation, governance, or risk is not ready
 
-- bounded delivery sessions
-- planning and execution loops
-- runtime state
-- traces and inspection
-- expert pack composition
-- guidance and guardian activation
-- review and verification orchestration
-- governance-aware delivery behavior
+The core operator loop is:
 
-Boundline is not just a prompt collection or assistant pack. It is designed to make AI-assisted engineering work bounded, inspectable, recoverable, and explainable.
+```text
+start -> capture -> plan -> run -> status -> next -> inspect
+```
 
-## Core Idea
+For failed or blocked work, use recovery and checkpoint guidance from the runtime instead of guessing from chat history.
 
-AI makes software generation cheaper. Boundline exists because judgment, review, coordination, and system coherence remain scarce.
+## Boundline And Canon
 
-Boundline helps answer:
+Boundline is designed to work alongside [Canon](https://github.com/apply-the/canon), a semantic governance runtime. While Boundline manages the execution and orchestration of delivery, Canon ensures that the resulting knowledge is governed, reviewed, and durable.
 
-- What are we trying to do?
-- What context matters?
-- What guidance applies?
-- What should be checked?
-- What evidence exists?
-- What changed?
-- Why did the runtime choose this path?
-- Is it safe to continue?
+Boundline and Canon are complementary:
 
-## Relationship With Canon
+```mermaid
+graph TD
+    User((User/Agent)) -->|Authored Input| Canon[Canon: Semantic Governance]
+    Canon -->|Governed Packets| Memory[(Project Memory)]
+    Memory -->|Governed Knowledge| Boundline[Boundline: Runtime Delivery]
+    Boundline -->|Execution & Guidance| Delivery(Software Delivery)
+    
+    subgraph Governance Zone
+        Canon
+        Memory
+    end
+    
+    subgraph Execution Zone
+        Boundline
+        Delivery
+    end
+```
 
-Boundline and Canon are complementary.
+- **Canon** governs meaning: packets, evidence, approvals, lineage, project memory, semantic authority, domain language, domain model, decisions, and verification.
+- **Boundline** governs delivery execution: runtime behavior, orchestration, guidance activation, guardian checks, and delivery progression.
 
-- **Canon** governs meaning, packets, evidence, approvals, lineage, and project memory.
-- **Boundline** governs runtime behavior, orchestration, execution, inspection, guidance activation, guardian checks, and delivery progression.
-
-Canon defines what is governed knowledge.
-
-Boundline uses that knowledge during delivery.
+Read more in [[Canon Integration|Canon-Integration]].
 
 ## Main Concepts
 
-### Bounded Sessions
+- [[Ubiquitous Language|Ubiquitous-Language]]: the shared vocabulary and ontology of the system.
+- **Bounded session**: the active delivery container for a declared goal, evidence, state, plan, traces, and next action.
+- **Runtime state**: workspace-local state under `.boundline/`, especially `.boundline/session.json`.
+- **Context pack**: the bounded set of files, briefs, traces, validation output, Canon memory, and other evidence that makes a plan credible.
+- **Expert pack**: reusable expertise for a stack, language, domain, or review role.
+- **Guidance**: rules and practices applied before or during work.
+- **Guardian**: validation logic that emits structured findings after action or at quality boundaries.
+- **Trace**: inspectable record of what Boundline decided, ran, checked, skipped, blocked, or recommended.
 
-A Boundline session keeps work inside a declared goal, context, and delivery boundary.
+Read more in [[Core Concepts|Core-Concepts]].
 
-### Context Packs
+## Wiki Map
 
-Context Packs assemble the relevant files, artifacts, guidance, expert roles, and evidence for a delivery step.
+- [[Home]]
+- [[Quick Start|Quick-Start]]
+- [[Frequently Asked Questions|FAQ]]
+- [[Ubiquitous Language|Ubiquitous-Language]]
+- [[Architecture And Decisions|Architecture-And-Decisions]]
+- [[Getting Started|Getting-Started]]
+- [[Installation And Setup|Installation-And-Setup]]
+- [[Assistant Integrations|Assistant-Integrations]]
+- [[Core Concepts|Core-Concepts]]
+- [[Daily Operating Guide|Daily-Operating-Guide]]
+- [[Project-Scale Delivery|Project-Scale-Delivery]]
+- [[Guidance And Guardians|Guidance-And-Guardians]]
+- [[Expert Packs|Expert-Packs]]
+- [[Traces And Inspectability|Traces-And-Inspectability]]
+- [[Canon Integration|Canon-Integration]]
+- [[Configuration Reference|Configuration-Reference]]
+- [[Examples]]
+- [[Troubleshooting]]
+- [[Reference]]
 
-### Expert Packs
+## Source Documents
 
-Expert Packs provide reusable expertise for languages, frameworks, domains, review roles, and engineering practices.
+The wiki is an operator surface. The repository remains the versioned technical source:
 
-### Guidance
-
-Guidance shapes work before action. It may include language practices, framework rules, architecture patterns, testing strategy, security expectations, or domain conventions.
-
-### Guardians
-
-Guardians validate work after action. They emit structured findings about violations, risks, missing evidence, or design concerns.
-
-### Traces
-
-Traces preserve what Boundline decided, executed, checked, skipped, warned about, and why.
-
-## Typical Flow
-
-    start
-    → capture
-    → plan
-    → run
-    → verify
-    → inspect
-    → next
-
-For larger work, Boundline should progress through bounded sessions rather than attempting to complete an entire project in one uncontrolled run.
-
-## Assistant Surfaces
-
-Boundline can be used from:
-
-- CLI
-- Codex
-- Claude
-- GitHub Copilot
-- Cursor
-- other assistant hosts through generated packages
-
-The assistant surface should remain compact and focused. Boundline commands should expose useful cognitive affordances, not a noisy command palette.
-
-## Useful Commands
-
-Common command families:
-
-    boundline init
-    boundline start
-    boundline capture
-    boundline plan
-    boundline run
-    boundline status
-    boundline next
-    boundline inspect
-    boundline recover
-
-Assistant commands may expose equivalent slash commands depending on the host.
-
-## Governance-Aware Runtime
-
-Boundline can operate with or without Canon.
-
-When Canon-governed knowledge exists, Boundline can consume it as the highest external governed authority.
-
-When Canon is absent, Boundline can still operate using:
-
-- workspace overrides
-- shared expert packs
-- built-in guidance
-- deterministic tools
-- runtime evidence
-
-## Where To Start
-
-1. Read the repository README.
-2. Run `boundline init`.
-3. Configure assistant packages if needed.
-4. Create or install expert packs.
-5. Run a bounded delivery session.
-6. Inspect traces and findings.
-
-## Recommended Wiki Pages
-
-- Getting Started
-- Core Concepts
-- Bounded Sessions
-- Expert Packs
-- Guidance And Guardians
-- Runtime Traces
-- Assistant Integrations
-- Canon Integration
-- Configuration
-- Troubleshooting
+- [README](https://github.com/apply-the/boundline/blob/main/README.md)
+- [Getting Started](https://github.com/apply-the/boundline/blob/main/docs/getting-started.md)
+- [Advanced Architecture](https://github.com/apply-the/boundline/blob/main/docs/architecture.md)
+- [Delivery Pilot Model](https://github.com/apply-the/boundline/blob/main/docs/delivery-model.md)
+- [Configuration](https://github.com/apply-the/boundline/blob/main/docs/configuration.md)
