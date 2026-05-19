@@ -2,7 +2,7 @@
 
 Boundline is Canon-aware but not Canon-dependent. Most local delivery sessions can run without Canon. When Canon-governed knowledge exists, Boundline can consume it as authoritative external evidence while keeping runtime orchestration in Boundline.
 
-The current Boundline `0.62.0` line documents Canon `0.59.0` support for the machine-facing `canon governance start|refresh|capabilities --json` `v1` surface.
+The current Boundline `0.63.0` line documents Canon `0.59.0` support for the machine-facing `canon governance start|refresh|capabilities --json` `v1` surface.
 
 ## Boundary Architecture
 
@@ -42,6 +42,7 @@ Boundline owns:
 - recovery and checkpoint projection
 - review-council and reasoning-profile follow-through when local policy or Canon posture requires stronger challenge
 - assistant command surfaces over the runtime
+- reasoning-profile explanation disclosure, inspect closures, and delight usefulness signals projected from runtime state
 
 Canon owns:
 
@@ -111,6 +112,7 @@ Boundline consumes Canon governance semantics to resolve an explicit governance 
 - **Fail-Closed:** If the required Canon contract line (`authority-governance-v1`) is unsupported or missing, Boundline will stop explicitly (`hard_stop`) rather than silently downgrading to an ungoverned path.
 
 These stops and adaptive graduations are part of the product model, not failures to be worked around.
+The same rule applies to the new S7.1 follow-through surfaces: assistants should preserve Canon-backed or Canon-missing wording exactly instead of smoothing it into generic explanations.
 
 ## Canon-Default Setup
 

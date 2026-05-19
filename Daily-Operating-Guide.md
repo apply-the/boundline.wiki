@@ -91,6 +91,7 @@ boundline status --workspace . --json
 ```
 
 Read `next_command`, failed or blocked states, validation state, checkpoint refs, and guardian summaries literally.
+When present, also preserve `reasoning_profile_id`, `reasoning_selection_reason`, `reasoning_contribution`, `reasoning_fallback_disclosure`, `time_to_first_useful_answer_ms`, `time_to_first_useful_answer_command`, `explanation_attribution_rate`, `next_action_acceptance_rate`, and `latest_next_action_outcome` exactly.
 
 ## Next
 
@@ -111,6 +112,7 @@ boundline inspect --workspace .
 ```
 
 Use this when you need to understand why Boundline selected context, activated guidance, skipped a guardian, blocked a run, or recommended a recovery action.
+The `0.63.0` line also uses `inspect` to surface `inspect_context`, `inspect_council`, and `inspect_timeline` closures directly from the authoritative trace summary.
 
 ## Recover
 

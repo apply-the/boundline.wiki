@@ -59,6 +59,10 @@ boundline init --workspace . --assistant codex
 
 The workspace-local state lives under `.boundline/`. The active session state is `.boundline/session.json`.
 
+Host support modes stay explicit in `0.63.0`: Claude, Codex, and Copilot keep
+repo-local full command-pack parity after init; Cursor remains a
+`copy-ready-assets` path; Gemini remains a `manual-fallback` CLI-first path.
+
 ## 4. Run One Minimal Local Session
 
 Use the explicit session-native flow when you want to review the plan before execution:
@@ -97,6 +101,9 @@ Look for:
 - a clear `session_status`
 - a `next_command` or terminal state
 - trace location
+- reasoning-profile disclosure or fallback lines when stronger challenge is active
+- inspect closure lines such as `inspect_context`, `inspect_council`, or `inspect_timeline`
+- delight usefulness lines such as `time_to_first_useful_answer_ms` when the session has already produced a useful answer
 - context credibility
 - changed files and validation status when the run performed work
 - guardian findings or degradations, if guardians ran

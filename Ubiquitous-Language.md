@@ -29,6 +29,9 @@ A structured report from a Guardian. Unlike a text comment, a Finding has a seve
 ### Trace
 A durable, inspectable record of a specific decision or action taken by the runtime. Traces allow an operator to audit *why* a certain path was chosen.
 
+### Inspect Closure
+A human-facing projection built from authoritative trace state, such as `inspect_context`, `inspect_council`, or `inspect_timeline`.
+
 ## Integration & Extension
 
 ### Expert Pack
@@ -45,6 +48,12 @@ A bounded governance review assembly selected from the active authority zone and
 
 ### Reasoning Profile
 A bounded runtime challenge pattern that activates when governance posture or stage policy requires stronger challenge. Current shipped examples include `bounded_self_consistency`, `independent_pair_review`, `heterogeneous_security_review`, and `bounded_reflexion`.
+
+### Delight Feedback Signal
+A lightweight session-scoped usefulness metric such as time to first useful answer, explanation attribution rate, next-action acceptance rate, or latest next-action outcome.
+
+### Support Mode
+The declared host parity posture for an assistant surface. Current values include `repo-local-full`, `copy-ready-assets`, and `manual-fallback`.
 
 ### Compatibility Window
 The explicit release pair that declares which Boundline and Canon versions can consume the same governed contract surface without manual interpretation.

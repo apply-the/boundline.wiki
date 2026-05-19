@@ -46,6 +46,10 @@ boundline init --workspace . --assistant codex
 
 If the command still is not available, use the equivalent CLI command. Do not infer session state from chat history.
 
+Remember the declared host support modes: Cursor is `copy-ready-assets` and
+Gemini is `manual-fallback`. Missing package discovery on those hosts is not a
+reason to invent repo-local parity in chat.
+
 ## Provider Not Authenticated
 
 Symptoms:

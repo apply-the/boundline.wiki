@@ -109,6 +109,11 @@ When a Council Guardian emits a **concern** or **blocking finding**, it is not j
 
 Reasoning profiles are bounded runtime challenge patterns that activate when governance posture, stage policy, or operator policy requires stronger challenge than a single linear execution step.
 
+In `0.63.0`, the same runtime now carries that reasoning story through the
+assistant-facing follow-through surfaces: `status`, `inspect`, `why`, `risk`,
+`evidence`, `next-best`, `challenge`, and `explain-plan` can all disclose the
+active profile, selection reason, contribution, and fallback wording.
+
 The current shipped reasoning-profile surface is intentionally small:
 
 - `bounded_self_consistency`
@@ -120,7 +125,7 @@ The current shipped reasoning-profile surface is intentionally small:
 
 ## Control Graduation & Adaptive Governance
 
-Starting from version **0.62.0**, Boundline keeps governance explicit through rollout profiles and runtime states rather than introducing a second orchestration system or a hidden learning layer.
+Starting from version **0.63.0**, Boundline keeps governance explicit through rollout profiles and runtime states rather than introducing a second orchestration system or a hidden learning layer.
 - **Rollout Profiles:** Workspaces progress through maturity levels: `minimal`, `guided`, `governed`, and `strict`.
 - **Runtime States:** Governance operates in distinct states (`advisory`, `catch`, `rule`, `hook`). New or uncalibrated surfaces start in `advisory` mode.
 - **Canon Inputs:** Canon can supply required `authority-governance-v1` metadata and optional additive `adaptive-governance-v1` metadata, but Boundline still resolves the effective runtime posture locally.
@@ -129,6 +134,16 @@ Starting from version **0.62.0**, Boundline keeps governance explicit through ro
 ## Traces
 
 Traces explain what happened and why. They preserve decisions, selected context, route choices, executed commands, skipped checks, findings, blocking states, and next actions.
+
+The `0.63.0` line also projects human-facing inspect closures from the same
+trace authority: `inspect_context`, `inspect_council`, and `inspect_timeline`.
+
+## Delight Feedback Signals
+
+Delight feedback signals are lightweight session-scoped usefulness measures.
+They are not a second telemetry runtime. Current examples include time to first
+useful answer, explanation attribution rate, next-action acceptance rate, and
+the latest next-action outcome.
 
 See [Traces And Inspectability](Traces-And-Inspectability).
 

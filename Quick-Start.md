@@ -12,7 +12,7 @@ boundline doctor --install
 
 ## 2. Initialize
 
-Go to your project folder and set up your preferred assistant package surface (for example `codex`, `claude`, `copilot`, or `gemini`):
+Go to your project folder and set up your preferred assistant package surface (for example `codex`, `claude`, `copilot`, `cursor`, or `gemini`). Cursor is a `copy-ready-assets` path and Gemini is a `manual-fallback` path, so do not expect richer package parity than those support modes declare:
 
 ```bash
 boundline init --workspace . --assistant codex
@@ -31,6 +31,8 @@ boundline run --workspace . --goal "Add a README description of the login flow"
 ```bash
 boundline status --workspace .
 ```
+
+If you need the deeper explanation path, follow with `boundline inspect --workspace .` and read any `inspect_context`, `inspect_council`, `inspect_timeline`, reasoning-profile, or delight-signal lines literally.
 
 ## What This Path Does
 

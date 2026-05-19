@@ -42,6 +42,11 @@ start -> capture -> plan -> run -> status -> next -> inspect
 
 Boundline persists that story in workspace-local state under `.boundline/` and keeps traces alongside the same session model. `run`, `status`, `next`, and `inspect` project the same route, follow-through, and evidence story instead of making the operator infer state from shell logs or chat history.
 
+The `0.63.0` follow-through slice extends that same loop with reasoning-profile
+explanation disclosure, human-facing inspect closures, delight usefulness
+signals, and explicit host support modes. None of those surfaces create a
+parallel runtime.
+
 ## Core Components
 
 ### 1. Session Runtime
@@ -66,7 +71,7 @@ Traces preserve why a path was selected, what ran, what was skipped, what failed
 
 ### 6. Canon Boundary
 
-Canon is an external governed-knowledge system, not Boundline's orchestrator. The current Boundline `0.62.0` line documents Canon `0.59.0` support for `canon governance start|refresh|capabilities --json` `v1`.
+Canon is an external governed-knowledge system, not Boundline's orchestrator. The current Boundline `0.63.0` line documents Canon `0.59.0` support for `canon governance start|refresh|capabilities --json` `v1`.
 
 ## Implemented Algorithm Families
 

@@ -1,7 +1,7 @@
 # Boundline Wiki
 
 > [!TIP]
-> This wiki is aligned with **Boundline 0.62.0**. For older versions, refer to the repository tags.
+> This wiki is aligned with **Boundline 0.63.0**. For older versions, refer to the repository tags.
 
 ![Boundline - Bounded Delivery Runtime](https://github.com/apply-the/boundline/blob/main/docs/images/boundline-banner.jpg)
 
@@ -26,6 +26,11 @@ The core operator loop is:
 ```text
 start -> capture -> plan -> run -> status -> next -> inspect
 ```
+
+The `0.63.0` follow-through slice carries reasoning-profile-aware explanation
+disclosure, human-facing inspect closures, delight usefulness signals, and
+explicit assistant host support modes through that same runtime loop instead of
+spawning a second reporting surface.
 
 For failed or blocked work, use recovery and checkpoint guidance from the runtime instead of guessing from chat history.
 
@@ -75,6 +80,8 @@ Read more in [[Canon Integration|Canon-Integration]].
 - **Guardian**: validation logic that emits structured findings after action or at quality boundaries.
 - **Review council**: a bounded governance review assembly used at authority-sensitive boundaries.
 - **Reasoning profile**: a bounded runtime challenge such as `bounded_self_consistency`, `independent_pair_review`, `heterogeneous_security_review`, or `bounded_reflexion` when policy or posture requires stronger challenge.
+- **Inspect closure**: a human-facing `inspect_context`, `inspect_council`, or `inspect_timeline` view projected from authoritative trace state.
+- **Delight feedback signal**: a lightweight session-scoped usefulness measure such as time to first useful answer or next-action acceptance rate.
 - **Trace**: inspectable record of what Boundline decided, ran, checked, skipped, blocked, or recommended.
 
 Read more in [[Core Concepts|Core-Concepts]].
