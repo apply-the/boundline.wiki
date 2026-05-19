@@ -6,6 +6,8 @@ These examples show how to shape bounded work. Replace paths and goals with real
 
 Goal: fix one failing test or add one narrow behavior.
 
+Why it stays bounded: one behavior and one validation slice are in scope.
+
 ```bash
 boundline start --workspace .
 boundline capture --workspace . --goal "Fix the failing email parser test in tests/unit/email_parser.rs"
@@ -15,9 +17,9 @@ boundline run --workspace .
 boundline status --workspace .
 ```
 
-Success signals:
+Success conditions:
 
-- material changed files when implementation ran
+- files were changed when implementation ran
 - validation passed
 - terminal or clear next command
 - trace location available
@@ -25,6 +27,8 @@ Success signals:
 ## Refactor Task
 
 Goal: preserve behavior while improving structure.
+
+Why it stays bounded: public behavior stays fixed while structure changes.
 
 ```bash
 boundline capture --workspace . \
@@ -38,6 +42,8 @@ Good plan evidence includes current tests, affected files, behavior preservation
 ## Architecture-Guided Change
 
 Goal: change behavior that crosses boundaries.
+
+Why it stays bounded: the brief narrows the boundary-crossing change before execution begins.
 
 ```bash
 boundline capture --workspace . \
@@ -53,6 +59,8 @@ Use `inspect` before confirming the plan. Check that context includes the releva
 
 Goal: add coverage before later mutation.
 
+Why it stays bounded: the immediate objective is to lock current behavior before later changes.
+
 ```bash
 boundline capture --workspace . \
   --goal "Add regression coverage for expired session recovery before changing auth logic"
@@ -66,6 +74,8 @@ This is useful when current behavior is unclear but needs to be locked before re
 ## Security-Sensitive Task
 
 Goal: make a security-relevant change with explicit inspection.
+
+Why it stays bounded: inspection happens before execution and the brief supplies the risk boundary.
 
 ```bash
 boundline capture --workspace . \
@@ -81,6 +91,8 @@ Before running, check guidance sources, guardian expectations, migration safety,
 
 Goal: change schema, storage, or compatibility-sensitive behavior.
 
+Why it stays bounded: migration work is intentionally split into slices.
+
 ```bash
 boundline capture --workspace . \
   --goal "Plan and implement the first bounded slice of account id migration" \
@@ -94,6 +106,8 @@ Split migration work into bounded slices. Do not combine schema design, data mig
 ## Canon-Integrated Task
 
 Goal: use governed knowledge or approvals.
+
+Why it stays bounded: governed inputs affect planning and stop semantics, not ownership of runtime control.
 
 ```bash
 boundline init \
@@ -116,6 +130,8 @@ Expect Boundline to project Canon compatibility, governed memory, approval state
 
 Goal: perform a structural change that requires a Delivery Council based on Canon authority semantics.
 
+Why it stays bounded: the council profile and stop semantics are explicit before the boundary is crossed.
+
 ```bash
 boundline capture --workspace . \
   --goal "Replace the core routing mechanism to support multi-region traffic" \
@@ -124,7 +140,7 @@ boundline plan --workspace .
 boundline run --workspace .
 ```
 
-Success signals:
+Success conditions:
 - Boundline reads Canon `authority-governance-v1` metadata and classifies the change as `red`.
 - A **Council Profile** (e.g., `red_five`) is assembled before the boundary is crossed.
 - If blocking findings are emitted, the session enters an `adjudication_required` or `hard_stop` state.

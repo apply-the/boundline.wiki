@@ -38,4 +38,13 @@ A reusable package of expertise (prompts, guidance, guardians) tailored for a sp
 The external system of record for governed knowledge, approvals, and lineage. Boundline consumes Canon knowledge but does not own the governance authority.
 
 ### Project Memory
-Durable knowledge about a project (architecture decisions, business logic) that survives across multiple sessions, often sourced from Canon or long-term local storage.
+Durable knowledge about a project (architecture decisions, business logic, governed evidence) that survives across multiple sessions, often sourced from Canon-promoted `docs/project/` or `docs/evidence/` material.
+
+### Review Council
+A bounded governance review assembly selected from the active authority zone and runtime posture. Councils add structured independent review without turning the product into an unbounded orchestration graph.
+
+### Reasoning Profile
+A bounded runtime challenge pattern that activates when governance posture or stage policy requires stronger challenge. Current shipped examples include `bounded_self_consistency`, `independent_pair_review`, `heterogeneous_security_review`, and `bounded_reflexion`.
+
+### Compatibility Window
+The explicit release pair that declares which Boundline and Canon versions can consume the same governed contract surface without manual interpretation.

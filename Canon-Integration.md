@@ -2,12 +2,15 @@
 
 Boundline is Canon-aware but not Canon-dependent. Most local delivery sessions can run without Canon. When Canon-governed knowledge exists, Boundline can consume it as authoritative external evidence while keeping runtime orchestration in Boundline.
 
+The current Boundline `0.62.0` line documents Canon `0.59.0` support for the machine-facing `canon governance start|refresh|capabilities --json` `v1` surface.
+
 ## Boundary Architecture
 
 ```mermaid
 graph LR
-    classDef governance fill:#e8f4f8,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a;
-    classDef execution fill:#f0fdf4,stroke:#10b981,stroke-width:2px,color:#064e3b;
+    classDef governance fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#075985;
+    classDef execution fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#064e3b;
+    classDef memory fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#7f1d1d;
 
     subgraph "Boundline (Runtime Orchestration)"
         B_Session[Session State]:::execution
@@ -16,7 +19,7 @@ graph LR
     end
 
     subgraph "Canon (Governed Knowledge)"
-        C_Memory[Project Memory]:::governance
+        C_Memory[Project Memory]:::memory
         C_Lineage[Lineage & Evidence]:::governance
         C_Auth[Approvals & Authority]:::governance
     end
@@ -37,6 +40,7 @@ Boundline owns:
 - session state
 - traces and inspection
 - recovery and checkpoint projection
+- review-council and reasoning-profile follow-through when local policy or Canon posture requires stronger challenge
 - assistant command surfaces over the runtime
 
 Canon owns:
@@ -45,7 +49,7 @@ Canon owns:
 - approvals
 - evidence
 - lineage
-- project memory
+- **Project Memory** (long-term semantic authority)
 - governed standards
 - authority semantics
 - producer-side governance facts
@@ -69,7 +73,9 @@ Boundline applies runtime policy to those inputs. It may continue, warn, stop, o
 
 ## Project Memory
 
-Canon-promoted project memory can help Boundline plan from durable knowledge instead of ad hoc chat context. Boundline should preserve producer attribution and source refs when projecting this memory.
+Canon-promoted project memory can be reused as bounded planning context inside the normal session-native path. Boundline still treats Canon as the producer of those facts and preserves source attribution instead of flattening Canon and Boundline evidence together.
+
+Boundline surfaces project-memory compatibility explicitly as `compatible`, `warning`, or `unsupported` rather than silently assuming that every Canon artifact is reusable.
 
 Default repo-visible locations may include:
 
@@ -97,7 +103,7 @@ Boundline should stop rather than guessing when Canon reports:
 - incompatible authority metadata
 - hard-stop semantics
 
-**Authority-Zoned Councils & Adaptive Governance (0.57.0+)**
+**Authority-Zoned Councils & Adaptive Governance (0.62.0+)**
 Boundline consumes Canon governance semantics to resolve an explicit governance posture before crossing an acceptance boundary.
 - **Semantic Authority:** Canon provides the required `authority-governance-v1` metadata (`authority_zone`, `change_class`, `intended_persona`, `approval_state`, and `risk`).
 - **Adaptive Companion (Optional):** Canon can optionally supply `adaptive-governance-v1` metadata as additive semantic input. Boundline uses this alongside local evidence to compute confidence, trust, and degradation logic locally.

@@ -1,8 +1,11 @@
 # Boundline Wiki
 
-![Boundline - Cognitive Delivery Runtime](https://github.com/apply-the/boundline/blob/main/docs/images/boundline-banner.jpg)
+> [!TIP]
+> This wiki is aligned with **Boundline 0.62.0**. For older versions, refer to the repository tags.
 
-Boundline is a bounded cognitive runtime for AI-assisted software delivery. It helps an operator move from an idea or problem statement to planned, executed, reviewed, verified, inspectable work without treating an AI chat transcript as the source of truth.
+![Boundline - Bounded Delivery Runtime](https://github.com/apply-the/boundline/blob/main/docs/images/boundline-banner.jpg)
+
+Boundline is a bounded delivery runtime for AI-assisted software work. It helps an operator move from an idea or problem statement to planned, executed, reviewed, verified, and inspectable work without treating an AI chat transcript as the source of truth.
 
 Use this wiki as the complete operator documentation surface. The repository README remains the fast entry point; the wiki explains the daily workflows, operating model, configuration, integrations, traces, recovery, and Canon boundary in a navigable form.
 
@@ -28,34 +31,36 @@ For failed or blocked work, use recovery and checkpoint guidance from the runtim
 
 ## Boundline And Canon
 
-Boundline is designed to work alongside [Canon](https://github.com/apply-the/canon), a semantic governance runtime. While Boundline manages the execution and orchestration of delivery, Canon ensures that the resulting knowledge is governed, reviewed, and durable.
+Boundline is designed to work alongside [Canon](https://github.com/apply-the/canon), a governed knowledge companion. Boundline manages execution and orchestration; Canon governs packets, approvals, and governed knowledge when a delivery path explicitly crosses a governance boundary.
 
 Boundline and Canon are complementary:
 
 ```mermaid
 graph TD
-    classDef governance fill:#e8f4f8,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a;
-    classDef execution fill:#f0fdf4,stroke:#10b981,stroke-width:2px,color:#064e3b;
+    classDef governance fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#075985;
+    classDef execution fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#064e3b;
     classDef user fill:#fffbeb,stroke:#f59e0b,stroke-width:2px,color:#78350f;
+    classDef memory fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#7f1d1d;
 
-    User((User/Agent)):::user -->|Authored Input| Canon[Canon: Semantic Governance]:::governance
-    Canon -->|Governed Packets| Memory[(Project Memory)]:::governance
-    Memory -->|Governed Knowledge| Boundline[Boundline: Runtime Delivery]:::execution
+    User((User/Agent)):::user -->|Authored Input| Canon[Canon: Governed Knowledge]:::governance
+    Canon -->|Governed Packets| Memory[(Project Memory)]:::memory
+    Memory -->|Reusable Knowledge| Boundline[Boundline: Runtime Delivery]:::execution
     Boundline -->|Execution & Guidance| Delivery(Software Delivery):::execution
-    
+
     subgraph Governance Zone
         Canon
         Memory
     end
-    
+
     subgraph Execution Zone
         Boundline
         Delivery
     end
 ```
 
-- **Canon** governs meaning: packets, evidence, approvals, lineage, project memory, semantic authority, domain language, domain model, decisions, and verification.
-- **Boundline** governs delivery execution: runtime behavior, orchestration, guidance activation, guardian checks, and delivery progression.
+- **Canon** governs meaning: packets, evidence, approvals, lineage, project memory, and semantic authority.
+- **Boundline** governs delivery execution: runtime behavior, orchestration, bounded planning and execution, guidance activation, guardian checks, review-council follow-through, reasoning-profile activation, and delivery progression.
+- **Boundline** remains the local runtime. **Canon** remains the governed companion at explicit boundaries.
 
 Read more in [[Canon Integration|Canon-Integration]].
 
@@ -64,10 +69,12 @@ Read more in [[Canon Integration|Canon-Integration]].
 - [[Ubiquitous Language|Ubiquitous-Language]]: the shared vocabulary and ontology of the system.
 - **Bounded session**: the active delivery container for a declared goal, evidence, state, plan, traces, and next action.
 - **Runtime state**: workspace-local state under `.boundline/`, especially `.boundline/session.json`.
-- **Context pack**: the bounded set of files, briefs, traces, validation output, Canon memory, and other evidence that makes a plan credible.
+- **Context pack**: the bounded set of files, briefs, traces, validation output, Canon project memory, and other evidence that makes a plan credible.
 - **Expert pack**: reusable expertise for a stack, language, domain, or review role.
 - **Guidance**: rules and practices applied before or during work.
 - **Guardian**: validation logic that emits structured findings after action or at quality boundaries.
+- **Review council**: a bounded governance review assembly used at authority-sensitive boundaries.
+- **Reasoning profile**: a bounded runtime challenge such as `bounded_self_consistency`, `independent_pair_review`, `heterogeneous_security_review`, or `bounded_reflexion` when policy or posture requires stronger challenge.
 - **Trace**: inspectable record of what Boundline decided, ran, checked, skipped, blocked, or recommended.
 
 Read more in [[Core Concepts|Core-Concepts]].

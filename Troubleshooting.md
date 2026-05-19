@@ -21,7 +21,7 @@ boundline doctor --workspace .
 
 Check:
 
-- CLI is installed and on `PATH`
+- the `boundline` CLI is installed and available on `PATH`
 - install companion state is ready or intentionally bypassed
 - workspace path exists and is writable
 - `.boundline/` can be created
@@ -63,6 +63,8 @@ boundline status --workspace . --json
 
 Confirm host authentication and model availability outside Boundline if needed.
 
+If authentication or model access fails outside Boundline too, repair that first and then rerun the same Boundline command.
+
 ## Missing Routes
 
 Run:
@@ -73,9 +75,9 @@ boundline config show --workspace . --scope effective
 
 Look for route owner, source, assistant binding, capability profile, and effort policy. A package folder does not automatically mean every delivery slot is routed to that host.
 
-## Missing Context
+## Weak Context
 
-Planning should stop when context is weak. Repair context with a narrower goal, relevant brief, or stronger evidence:
+Planning should stop when context is weak. Repair weak context by narrowing the goal or adding a relevant brief or stronger evidence:
 
 ```bash
 boundline capture --workspace . \

@@ -12,6 +12,8 @@ brew install boundline
 boundline doctor --install
 ```
 
+`boundline doctor --install` verifies the installed Boundline executable, the supported Canon companion target for the current release line, and the local pairing state. It does not provision a separate Python or Node runtime.
+
 ```powershell
 winget install ApplyThe.Boundline
 boundline doctor --install

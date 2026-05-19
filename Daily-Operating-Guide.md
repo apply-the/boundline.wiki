@@ -1,6 +1,6 @@
 # Daily Operating Guide
 
-Use this page while operating a normal Boundline session.
+Use this page while operating the primary session-native Boundline loop.
 
 ## The Standard Loop
 
@@ -39,7 +39,7 @@ Good captures name the intended behavior, relevant area, and success condition.
 
 ## Plan
 
-Ask Boundline to produce one bounded proposal:
+Ask Boundline to draft the plan:
 
 ```bash
 boundline plan --workspace .

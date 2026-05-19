@@ -1,6 +1,6 @@
 # Getting Started
 
-This page gets you from no local Boundline run to one inspected bounded session.
+This page gets you from no local Boundline run to one inspected bounded session. [Quick Start](Quick-Start) is the fast path; this page is the guided walkthrough.
 
 ## 1. Install Or Build Boundline
 
@@ -27,7 +27,7 @@ cargo install --path .
 
 ## 2. Verify The Install
 
-Run install diagnostics before changing a workspace:
+Run the install diagnostic command before changing a workspace:
 
 ```bash
 boundline doctor --install
@@ -51,7 +51,7 @@ cd <workspace>
 boundline doctor --workspace .
 ```
 
-Initialize only when you want Boundline to write workspace-local state, route defaults, assistant package surfaces, or setup metadata:
+Initialize only when you want Boundline to write workspace-local state, route defaults, assistant packages, or setup metadata:
 
 ```bash
 boundline init --workspace . --assistant codex

@@ -16,7 +16,7 @@ Guidance shapes work before and during action. It can cover:
 - observability and operations readiness
 - domain standards
 
-Example operator question guidance helps answer:
+Guidance helps answer:
 
 ```text
 Which rules should shape this implementation before code changes start?
@@ -28,11 +28,11 @@ Guardians validate work after action or at quality boundaries. They emit structu
 
 Guardian kinds:
 
-- **deterministic**: rule-based checks from files, manifests, or command output
-- **LLM**: model-assisted review where judgment is needed
+- **rule-based**: checks derived from files, manifests, schemas, or command output
+- **model-assisted**: review where judgment is needed and the runtime projects the result as a finding
 - **hybrid**: deterministic evidence plus model-assisted assessment
 
-Example operator question guardians help answer:
+Guardians help answer:
 
 ```text
 What must be checked before this bounded run can be treated as credible?

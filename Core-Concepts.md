@@ -105,11 +105,25 @@ When a Council Guardian emits a **concern** or **blocking finding**, it is not j
 - Accepting a blocking finding automatically generates remediation work or follow-up tasks within the session.
 - Unresolved blocking findings result in a `hard_stop` or `adjudication_required` state, preventing the work from bypassing governance.
 
+## Reasoning Profiles
+
+Reasoning profiles are bounded runtime challenge patterns that activate when governance posture, stage policy, or operator policy requires stronger challenge than a single linear execution step.
+
+The current shipped reasoning-profile surface is intentionally small:
+
+- `bounded_self_consistency`
+- `independent_pair_review`
+- `heterogeneous_security_review`
+- `bounded_reflexion`
+- debate as bounded substrate rather than a standalone shipped profile
+- adjudication as a shared primitive rather than a standalone shipped profile
+
 ## Control Graduation & Adaptive Governance
 
-Starting from version 0.57.0, Boundline adopts governance progressively rather than enforcing immediate hard-stops for new workspaces. 
+Starting from version **0.62.0**, Boundline keeps governance explicit through rollout profiles and runtime states rather than introducing a second orchestration system or a hidden learning layer.
 - **Rollout Profiles:** Workspaces progress through maturity levels: `minimal`, `guided`, `governed`, and `strict`.
 - **Runtime States:** Governance operates in distinct states (`advisory`, `catch`, `rule`, `hook`). New or uncalibrated surfaces start in `advisory` mode.
+- **Canon Inputs:** Canon can supply required `authority-governance-v1` metadata and optional additive `adaptive-governance-v1` metadata, but Boundline still resolves the effective runtime posture locally.
 - **Degradation & Escalation:** If evidence is weak, trust is low, or reviewers are unavailable, Boundline safely degrades (e.g., smaller council, advisory fallback) or escalates explicitly, maintaining traceability rather than silently weakening governance.
 
 ## Traces
