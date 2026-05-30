@@ -60,7 +60,7 @@ Read the grouped output literally. The important fields are:
 - `companion_state`
 - `actions`
 
-The current Boundline line documents Canon `0.61.0` support for the
+The current Boundline line documents Canon `0.62.0` support for the
 machine-facing `canon governance start|refresh|capabilities --json` `v1`
 surface.
 
@@ -82,6 +82,22 @@ Init also creates `docs/project/` and `docs/evidence/` as the default
 repo-visible document roots. Use `docs/project/` for stable reusable inputs and
 `docs/evidence/` for durable feature outputs. See
 [[Project Memory Structure|Project-Memory-Structure]].
+
+If you want local semantic expansion plus explicit derived-index lifecycle
+management in the same workspace, enable it deliberately after init:
+
+```bash
+boundline config set-semantic-acceleration --scope workspace --policy local
+boundline index status --workspace <workspace>
+boundline index refresh --workspace <workspace>
+```
+
+If you also want Git freshness hooks to mark the derived index stale, rerun
+init with:
+
+```bash
+boundline init --workspace <workspace> --semantic-index-hook-action mark-stale
+```
 
 ## 4. Optional Provider Auth
 
@@ -107,6 +123,10 @@ boundline probe
 `probe` tells you whether the workspace still needs bootstrap, needs repair, or
 is ready for `goal`, `plan`, or `run`.
 
+When local semantic acceleration is enabled, `probe` also surfaces derived-
+index health and hook state so assistants can distinguish bootstrap gaps from a
+degraded local vector surface.
+
 ## 6. Run One Minimal Session
 
 Use the explicit session-native flow when you want the normal operator path:
@@ -126,6 +146,10 @@ Plain English version:
 - `run` executes the next approved step.
 - `status` shows the current state and next command.
 - `inspect` shows the trace-backed explanation.
+
+When semantic acceleration is enabled, `status` and `inspect` also surface the
+derived-index state, semantic capability, fallback disclosure, and recovery
+guidance.
 
 Planning and execution can stop explicitly when quality or context is not yet
 credible. When you see gate fields such as `goal_quality_state`,

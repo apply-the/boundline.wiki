@@ -1,7 +1,7 @@
 # Boundline
 
 > [!TIP]
-> This wiki is aligned with **Boundline 0.64.0**. For older versions, refer to the repository tags.
+> This wiki is aligned with **Boundline 0.65.0**. For older versions, refer to the repository tags.
 
 ![Boundline - Bounded Delivery Runtime](https://github.com/apply-the/boundline/blob/main/docs/images/boundline-banner.jpg)
 
@@ -29,6 +29,8 @@ Boundline forces an explicit, inspectable workflow:
 boundline doctor --install
 cd my-project
 boundline init --assistant codex --route planning=copilot:gpt-4o
+boundline config set-semantic-acceleration --scope workspace --policy local
+boundline index status --workspace .
 boundline goal --goal "Fix the failing add test"
 boundline plan
 boundline run
@@ -43,6 +45,8 @@ boundline run
 | `boundline run` | Execute the next pending step in the plan. |
 | `boundline status` | Check the current session status and next actions. |
 | `boundline inspect` | View detailed execution traces and evidence. |
+| `boundline index status` | Report derived-index lifecycle state for local semantic retrieval. |
+| `boundline index doctor` | Diagnose tracked, stale, corrupt, or degraded derived-index state. |
 
 ## 📚 Deep Dive Documentation
 

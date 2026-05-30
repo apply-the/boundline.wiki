@@ -138,3 +138,31 @@ Use these defaults unless there is a clear reason not to:
 - inspect effective routing before blaming an assistant package
 - treat blocked context, failed validation, and blocked governance as real stop
   conditions
+
+## Advanced Context And Semantic Acceleration
+
+Two optional policy surfaces remain explicit:
+
+```toml
+[routing.advanced_context]
+retrieval_mode = "local"
+remote_policy = "local_only"
+
+[routing.semantic_acceleration]
+policy = "local"
+index_hook_action = "mark_stale"
+```
+
+- `advanced_context` controls the baseline local retrieval path.
+- `semantic_acceleration` is an additive opt-in for local semantic expansion.
+- `index_hook_action = "mark_stale"` is optional and only valid when semantic
+  acceleration stays `local`.
+
+Common operator commands for this surface are:
+
+```bash
+boundline config set-semantic-acceleration --scope workspace --policy local
+boundline init --semantic-index-hook-action mark-stale
+boundline index status --workspace .
+boundline index doctor --workspace .
+```

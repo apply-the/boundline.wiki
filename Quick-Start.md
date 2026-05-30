@@ -17,6 +17,8 @@ documented Canon pairing are ready.
 ```bash
 cd <workspace>
 boundline init --assistant codex
+boundline config set-semantic-acceleration --scope workspace --policy local
+boundline index status --workspace .
 ```
 
 That bootstraps `.boundline/` and, when requested, the repo-local assistant
@@ -44,6 +46,16 @@ boundline probe
 If `probe` says bootstrap is still required, go back to `init`. If it says
 repair is needed, follow the printed action. If it says the session is ready,
 continue with the normal loop.
+
+If the workspace uses local semantic retrieval, add:
+
+```bash
+boundline index refresh --workspace .
+boundline index doctor --workspace .
+```
+
+Use `refresh` to rebuild bounded local evidence and `doctor` when the manifest,
+tracked-file hygiene, or vector capability looks wrong.
 
 ## 5. Run One Bounded Session
 

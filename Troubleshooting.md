@@ -98,6 +98,23 @@ Inspect context fields:
 - `context_provenance`
 - `context_staleness_reason`
 
+## Derived Index Lifecycle
+
+When local semantic retrieval looks stale, degraded, or corrupt, inspect the
+derived index directly instead of inferring from chat output:
+
+```bash
+boundline index status --workspace .
+boundline index doctor --workspace .
+boundline index refresh --workspace .
+```
+
+Use `status` to inspect the current lifecycle state, `doctor` to confirm
+tracked-artifact, manifest, hook, or vector issues, and `refresh` to rebuild
+bounded local evidence when the report recommends it. Use `boundline index
+rebuild --workspace .` only when status or doctor reports an incompatible or
+corrupt index that cannot be repaired incrementally.
+
 ## Failed Guardian
 
 Inspect:
@@ -157,4 +174,4 @@ Boundline should fail closed or stop when governed inputs are incompatible or mi
 
 If `boundline-dashboard` cannot render interactively, rerun with `--snapshot-json` and compare the summary to `boundline status --workspace .` and `boundline inspect --workspace .`. Follow the fallback command printed by the dashboard before attempting another mutating action.
 
-If `boundline dashboard` reports the dedicated entrypoint unavailable, build or install the `boundline-dashboard` binary for the same Boundline `0.64.0` release, or continue with the normal CLI commands.
+If `boundline dashboard` reports the dedicated entrypoint unavailable, build or install the `boundline-dashboard` binary for the same Boundline `0.65.0` release, or continue with the normal CLI commands.

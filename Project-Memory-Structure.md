@@ -8,6 +8,9 @@ Boundline uses two repo-visible document roots to keep reusable inputs and durab
 These roots are not the same as runtime storage:
 
 - `.boundline/` keeps session state, traces, checkpoints, and transient governance artifacts.
+- `.boundline/context-intelligence/` keeps the derived retrieval DB,
+  `manifest.json`, and SQLite WAL/SHM sidecars used by local semantic
+  retrieval.
 - `.canon/` keeps raw Canon run packets and Canon-owned runtime payloads.
 
 ## Default Layout
@@ -29,6 +32,7 @@ The exact file names can vary. The stable rule is ownership:
 
 - curated reusable inputs belong in `docs/project/`
 - durable delivery outputs belong in `docs/evidence/`
+- derived semantic index state belongs under `.boundline/`
 - transient runtime artifacts do not belong in either folder
 
 ## Bootstrap Behavior

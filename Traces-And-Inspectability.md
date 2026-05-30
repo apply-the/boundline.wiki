@@ -87,6 +87,10 @@ Look for:
 - `context_primary_inputs`
 - `context_provenance`
 - `context_staleness_reason`
+- `retrieval_index_state`
+- `semantic_capability_state`
+- `semantic_fallback_reason`
+- `retrieval_recovery_guidance`
 
 If context is weak, repair it by narrowing the goal, adding a brief, producing validation evidence, or pointing at relevant files.
 

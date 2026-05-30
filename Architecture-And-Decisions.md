@@ -51,6 +51,9 @@ Boundline keeps runtime state separate from repo-visible delivery knowledge:
 
 - `.boundline/` owns session state, traces, checkpoints, and transient
     governance artifacts.
+- `.boundline/context-intelligence/` owns the derived retrieval DB,
+    `manifest.json`, and SQLite WAL/SHM sidecars used by local semantic
+    retrieval.
 - `.canon/` owns raw Canon packets and Canon runtime payloads.
 - `docs/project/` owns stable reusable project memory.
 - `docs/evidence/` owns durable feature outputs and evidence bundles.
@@ -70,8 +73,13 @@ See [[Project Memory Structure|Project-Memory-Structure]].
 - Canon remains an external governed-knowledge boundary, not Boundline's
     orchestrator.
 
-The current Boundline `0.64.0` line documents Canon `0.61.0` support for
+The current Boundline `0.65.0` line documents Canon `0.62.0` support for
 `canon governance start|refresh|capabilities --json` `v1`.
+
+The same runtime now owns the derived semantic index lifecycle under
+`.boundline/context-intelligence/`, including the retrieval DB,
+`manifest.json`, explicit `boundline index ...` commands, and lightweight
+stale-mark hook behavior when the operator opts in.
 
 ## Runtime Families
 
