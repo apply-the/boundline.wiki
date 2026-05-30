@@ -1,43 +1,82 @@
 # Quick Start
 
-Get Boundline running quickly. Use this page for the fast path; use [Getting Started](Getting-Started) when you want the guided walkthrough.
+Use this page for the shortest credible path. If you want the guided version,
+read [[Getting Started|Getting-Started]].
 
-## 1. Install
+## 1. Verify The Install
 
 ```bash
-brew tap apply-the/boundline
-brew install boundline
 boundline doctor --install
 ```
 
-## 2. Initialize
+Do not skip this. It tells you whether the installed Boundline binary and the
+documented Canon pairing are ready.
 
-Go to your project folder and set up your preferred assistant package surface (for example `codex`, `claude`, `copilot`, `cursor`, or `gemini`). Cursor is a `copy-ready-assets` path and Gemini is a `manual-fallback` path, so do not expect richer package parity than those support modes declare:
-
-```bash
-boundline init --workspace . --assistant codex
-```
-
-## 3. Run Your First Goal
-
-You do not need to manually run `start`, `capture`, and `plan` for a first bounded pass. Use the direct command:
+## 2. Initialize The Workspace
 
 ```bash
-boundline run --workspace . --goal "Add a README description of the login flow"
+cd <workspace>
+boundline init --assistant codex
 ```
 
-## 4. Check Status
+That bootstraps `.boundline/` and, when requested, the repo-local assistant
+surface for the selected host.
+
+## 3. Optional Provider Auth
+
+Use this only when the chosen runtime needs a stored provider credential:
 
 ```bash
-boundline status --workspace .
+boundline models auth login --provider github-copilot
+boundline models auth status
 ```
 
-If you need the deeper explanation path, follow with `boundline inspect --workspace .` and read any `inspect_context`, `inspect_council`, `inspect_timeline`, reasoning-profile, or delight-signal lines literally.
+These credentials are user-scoped, not repository-scoped.
 
-## What This Path Does
+## 4. Optional Readiness Probe
 
-1. `init` creates the local `.boundline/` surface and any requested assistant package files.
-2. `run --goal` opens the session, captures the goal, assembles bounded context, and executes the next credible action.
-3. `status` shows the current session state, validation posture, and next command.
+Use `probe` when you want a read-only answer before starting or resuming:
 
-Next step: read the [Daily Operating Guide](Daily-Operating-Guide) when you want the full session-native loop and recovery flow.
+```bash
+boundline probe
+```
+
+If `probe` says bootstrap is still required, go back to `init`. If it says
+repair is needed, follow the printed action. If it says the session is ready,
+continue with the normal loop.
+
+## 5. Run One Bounded Session
+
+```bash
+boundline goal --goal "Fix the failing add test"
+boundline plan
+boundline run
+boundline status
+boundline inspect
+```
+
+This is the primary product path.
+
+If you want the shortest path after init, you can use:
+
+```bash
+boundline run --goal "Fix the failing add test"
+```
+
+Treat that as a fast path, not the default mental model.
+
+For an explicit planning seed during bootstrap, use `planning=copilot:gpt-4o`:
+
+```bash
+boundline init --assistant copilot --route planning=copilot:gpt-4o
+```
+
+## What This Path Gives You
+
+- explicit session state under `.boundline/`
+- a bounded plan built from repository evidence
+- read-side status and trace inspection
+- explicit stop conditions when context, validation, or governance is not ready
+
+Next step: read [[Daily Operating Guide|Daily-Operating-Guide]] when you want
+the normal loop, follow-through, and recovery behavior in more detail.

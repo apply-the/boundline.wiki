@@ -12,8 +12,8 @@ graph TD
     classDef end_node fill:#dcfce7,stroke:#15803d,stroke-width:2px;
     classDef recovery fill:#fee2e2,stroke:#b91c1c,stroke-width:2px;
 
-    Start[boundline start]:::start --> Capture[boundline capture: Goal & Context]:::action
-    Capture --> Plan[boundline plan: Bounded Action]:::action
+    Start[boundline init]:::start --> Goal[boundline goal: Goal & Context]:::action
+    Goal --> Plan[boundline plan: Bounded Action]:::action
     Plan --> Run[boundline run: Execution]:::action
     Run --> Status{boundline status}:::decision
     Status -->|Blocked/Findings| Inspect[boundline inspect]:::recovery
@@ -29,8 +29,8 @@ A bounded session is the active container for one delivery goal. It records the 
 Start one explicitly:
 
 ```bash
-boundline start --workspace .
-boundline capture --workspace . --goal "Add validation for imported customer emails"
+boundline init --workspace .
+boundline goal --workspace . --goal "Add validation for imported customer emails"
 boundline plan --workspace .
 ```
 

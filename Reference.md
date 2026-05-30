@@ -19,11 +19,18 @@ boundline init --workspace <workspace> --assistant codex
 boundline assistant install --host codex --scope user
 ```
 
+### Optional Preflight
+
+```bash
+boundline models auth login --provider github-copilot
+boundline models auth status
+boundline probe --workspace <workspace>
+```
+
 ### Session Runtime
 
 ```bash
-boundline start --workspace <workspace>
-boundline capture --workspace <workspace> --goal "<goal>"
+boundline goal --workspace <workspace> --goal "<goal>"
 boundline plan --workspace <workspace>
 boundline plan --workspace <workspace> --confirm
 boundline run --workspace <workspace>
@@ -131,3 +138,12 @@ Important trace and status fields can include:
 - **Trace**: record of runtime decisions, evidence, actions, checks, and next steps.
 - **Route**: mapping from a delivery slot to an assistant runtime and model.
 - **Checkpoint**: local rollback manifest for a mutating bounded run.
+
+## Dashboard Commands
+
+```bash
+boundline-dashboard [--workspace <path>] [--no-color] [--snapshot-json]
+boundline dashboard [--workspace <path>] [--no-color]
+```
+
+`boundline-dashboard` is the dedicated terminal dashboard. `--snapshot-json` emits the typed dashboard snapshot for validation. `boundline dashboard` is the normal CLI launcher and fallback surface.

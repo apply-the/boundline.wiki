@@ -84,7 +84,7 @@ Look for route owner, source, assistant binding, capability profile, and effort 
 Planning should stop when context is weak. Repair weak context by narrowing the goal or adding a relevant brief or stronger evidence:
 
 ```bash
-boundline capture --workspace . \
+boundline goal --workspace . \
   --goal "Fix timeout handling in src/auth/session.rs" \
   --brief docs/incidents/session-timeout.md
 boundline plan --workspace .
@@ -152,3 +152,9 @@ Check:
 - authority stop semantics
 
 Boundline should fail closed or stop when governed inputs are incompatible or missing. Do not bypass that by switching to chat-only assertions.
+
+## Dashboard Degraded Or Unavailable
+
+If `boundline-dashboard` cannot render interactively, rerun with `--snapshot-json` and compare the summary to `boundline status --workspace .` and `boundline inspect --workspace .`. Follow the fallback command printed by the dashboard before attempting another mutating action.
+
+If `boundline dashboard` reports the dedicated entrypoint unavailable, build or install the `boundline-dashboard` binary for the same Boundline `0.64.0` release, or continue with the normal CLI commands.

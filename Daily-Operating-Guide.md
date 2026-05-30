@@ -1,48 +1,40 @@
 # Daily Operating Guide
 
-Use this page while operating the primary session-native Boundline loop.
+Use this page while operating the main session-native Boundline loop.
 
 ## The Standard Loop
 
 ```text
-start -> capture -> plan -> confirm -> run -> status -> next -> inspect
+init -> goal -> plan -> run -> status -> next -> inspect
 ```
 
-## Start
+Two optional preflight steps can happen before the loop:
 
-Open a session in the target workspace:
+- `boundline models auth ...` when the selected provider route needs a stored credential
+- `boundline probe` when you want a read-only readiness answer
+
+## Goal
+
+Record the bounded objective:
 
 ```bash
-boundline start --workspace .
+boundline goal --goal "Add email validation to customer import"
 ```
 
-Use this when beginning a new bounded goal or resetting the active local session boundary.
-
-## Capture
-
-Record the goal:
+Add a brief when the goal needs authored context:
 
 ```bash
-boundline capture --workspace . --goal "Add email validation to customer import"
+boundline goal --goal "Shape onboarding audit logging requirements" --brief docs/product-brief.md
 ```
 
-Add briefs when the goal needs authored context:
-
-```bash
-boundline capture --workspace . \
-  --goal "Shape onboarding audit logging requirements" \
-  --brief docs/product-brief.md \
-  --brief docs/security-notes.md
-```
-
-Good captures name the intended behavior, relevant area, and success condition.
+Good goals name the intended behavior, relevant area, and success condition.
 
 ## Plan
 
 Ask Boundline to draft the plan:
 
 ```bash
-boundline plan --workspace .
+boundline plan
 ```
 
 Read:
@@ -51,54 +43,53 @@ Read:
 - context credibility
 - primary inputs
 - planning rationale
-- verification strategy
+- validation posture
 - stop or clarification requirements
 
-Confirm only after the plan is credible:
-
-```bash
-boundline plan --workspace . --confirm
-```
+Planning can stop explicitly. If the runtime surfaces `goal_quality_state`,
+`plan_quality_state`, `backlog_quality_state`, or `planning_analysis_state`,
+follow that output literally.
 
 ## Run
 
 Execute the next bounded action:
 
 ```bash
-boundline run --workspace .
+boundline run
 ```
 
-For a direct fast path:
+For a deliberate fast path after init:
 
 ```bash
-boundline run --workspace . --goal "Fix the failing add test"
+boundline run --goal "Fix the failing add test"
 ```
 
-Use `--compatibility` only when you intentionally want the manifest-backed compatibility path.
+Use `--compatibility` only when you intentionally want the manifest-backed
+route.
 
 ## Status
 
 Check current state:
 
 ```bash
-boundline status --workspace .
+boundline status
 ```
 
 Use JSON for assistant or automation interpretation:
 
 ```bash
-boundline status --workspace . --json
+boundline status --json
 ```
 
-Read `next_command`, failed or blocked states, validation state, checkpoint refs, and guardian summaries literally.
-When present, also preserve `reasoning_profile_id`, `reasoning_selection_reason`, `reasoning_contribution`, `reasoning_fallback_disclosure`, `time_to_first_useful_answer_ms`, `time_to_first_useful_answer_command`, `explanation_attribution_rate`, `next_action_acceptance_rate`, and `latest_next_action_outcome` exactly.
+Read `next_command`, blocked or degraded states, validation posture,
+checkpoint refs, and any assistant-safe follow-up fields literally.
 
 ## Next
 
 Ask for the next credible action:
 
 ```bash
-boundline next --workspace .
+boundline next
 ```
 
 Use this after a run, failure, blocked state, or resumed session.
@@ -108,53 +99,51 @@ Use this after a run, failure, blocked state, or resumed session.
 Inspect trace-backed evidence:
 
 ```bash
-boundline inspect --workspace .
+boundline inspect
 ```
 
-Use this when you need to understand why Boundline selected context, activated guidance, skipped a guardian, blocked a run, or recommended a recovery action.
-The `0.63.0` line also uses `inspect` to surface `inspect_context`, `inspect_council`, and `inspect_timeline` closures directly from the authoritative trace summary.
+Use this when you need to understand why Boundline selected context, blocked a
+run, requested clarification, or recommended recovery.
 
 ## Recover
 
 Start from runtime state:
 
 ```bash
-boundline status --workspace .
-boundline next --workspace .
-boundline inspect --workspace .
+boundline status
+boundline next
+boundline inspect
 ```
 
-If the output includes a checkpoint restore command, use that exact command only when you intentionally want to rewind the bounded workspace slice.
+If the output includes a checkpoint restore command, use that exact command
+only when you intentionally want to rewind the bounded workspace slice.
 
 ## Common Workflow Examples
 
 ### Small Bug Fix
 
 ```bash
-boundline start --workspace .
-boundline capture --workspace . --goal "Fix the failing parser test in tests/unit/parser.rs"
-boundline plan --workspace .
-boundline plan --workspace . --confirm
-boundline run --workspace .
-boundline status --workspace .
+boundline goal --goal "Fix the failing parser test in tests/unit/parser.rs"
+boundline plan
+boundline run
+boundline status
 ```
 
 ### Planning Before A Risky Change
 
 ```bash
-boundline capture --workspace . \
-  --goal "Plan a safe migration for account identifiers" \
-  --brief docs/migration-notes.md
-boundline plan --workspace .
-boundline inspect --workspace .
+boundline goal --goal "Plan a safe migration for account identifiers" --brief docs/migration-notes.md
+boundline plan
+boundline inspect
 ```
 
 ### After Validation Fails
 
 ```bash
-boundline status --workspace .
-boundline inspect --workspace .
-boundline next --workspace .
+boundline status
+boundline inspect
+boundline next
 ```
 
-Do not continue from memory. Use the reported validation, context, trace, and recovery evidence.
+Do not continue from memory. Use the reported validation, context, trace, and
+recovery evidence.

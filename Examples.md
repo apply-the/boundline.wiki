@@ -9,8 +9,7 @@ Goal: fix one failing test or add one narrow behavior.
 Why it stays bounded: one behavior and one validation slice are in scope.
 
 ```bash
-boundline start --workspace .
-boundline capture --workspace . --goal "Fix the failing email parser test in tests/unit/email_parser.rs"
+boundline goal --workspace . --goal "Fix the failing email parser test in tests/unit/email_parser.rs"
 boundline plan --workspace .
 boundline plan --workspace . --confirm
 boundline run --workspace .
@@ -31,7 +30,7 @@ Goal: preserve behavior while improving structure.
 Why it stays bounded: public behavior stays fixed while structure changes.
 
 ```bash
-boundline capture --workspace . \
+boundline goal --workspace . \
   --goal "Refactor invoice calculation into focused helpers without changing public behavior"
 boundline plan --workspace .
 boundline inspect --workspace .
@@ -46,7 +45,7 @@ Goal: change behavior that crosses boundaries.
 Why it stays bounded: the brief narrows the boundary-crossing change before execution begins.
 
 ```bash
-boundline capture --workspace . \
+boundline goal --workspace . \
   --goal "Introduce audit events for account lifecycle changes" \
   --brief docs/architecture/account-events.md
 boundline plan --workspace .
@@ -62,7 +61,7 @@ Goal: add coverage before later mutation.
 Why it stays bounded: the immediate objective is to lock current behavior before later changes.
 
 ```bash
-boundline capture --workspace . \
+boundline goal --workspace . \
   --goal "Add regression coverage for expired session recovery before changing auth logic"
 boundline plan --workspace .
 boundline plan --workspace . --confirm
@@ -78,7 +77,7 @@ Goal: make a security-relevant change with explicit inspection.
 Why it stays bounded: inspection happens before execution and the brief supplies the risk boundary.
 
 ```bash
-boundline capture --workspace . \
+boundline goal --workspace . \
   --goal "Replace plaintext API token persistence with hashed token storage" \
   --brief docs/security/token-storage.md
 boundline plan --workspace .
@@ -94,7 +93,7 @@ Goal: change schema, storage, or compatibility-sensitive behavior.
 Why it stays bounded: migration work is intentionally split into slices.
 
 ```bash
-boundline capture --workspace . \
+boundline goal --workspace . \
   --goal "Plan and implement the first bounded slice of account id migration" \
   --brief docs/migrations/account-id-migration.md
 boundline plan --workspace .
@@ -117,7 +116,7 @@ boundline init \
   --zone engineering \
   --owner platform
 
-boundline capture --workspace . \
+boundline goal --workspace . \
   --goal "Implement governed audit logging requirements for onboarding" \
   --brief docs/product/onboarding-audit.md
 boundline plan --workspace .
@@ -133,7 +132,7 @@ Goal: perform a structural change that requires a Delivery Council based on Cano
 Why it stays bounded: the council profile and stop semantics are explicit before the boundary is crossed.
 
 ```bash
-boundline capture --workspace . \
+boundline goal --workspace . \
   --goal "Replace the core routing mechanism to support multi-region traffic" \
   --brief docs/architecture/multi-region-routing.md
 boundline plan --workspace .

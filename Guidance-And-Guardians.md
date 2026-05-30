@@ -101,7 +101,7 @@ Boundline consumes those standards as delivery inputs. It does not become Canon,
 For a security-sensitive migration:
 
 ```bash
-boundline capture --workspace . \
+boundline goal --workspace . \
   --goal "Migrate account token storage to a hashed representation" \
   --brief docs/security/migration-brief.md
 boundline plan --workspace .

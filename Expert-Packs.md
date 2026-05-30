@@ -84,7 +84,7 @@ If the wrong pack appears to be active:
 For a TypeScript API change:
 
 ```bash
-boundline capture --workspace . --goal "Add contract validation to the public billing endpoint"
+boundline goal --workspace . --goal "Add contract validation to the public billing endpoint"
 boundline plan --workspace .
 boundline inspect --workspace .
 ```
