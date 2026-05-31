@@ -1,7 +1,7 @@
 # Boundline
 
 > [!TIP]
-> This wiki is aligned with **Boundline 0.65.0**. For older versions, refer to the repository tags.
+> This wiki is aligned with **Boundline 0.66.0**. For older versions, refer to the repository tags.
 
 ![Boundline - Bounded Delivery Runtime](https://github.com/apply-the/boundline/blob/main/docs/images/boundline-banner.jpg)
 
@@ -36,6 +36,17 @@ boundline plan
 boundline run
 ```
 
+If the workspace needs one explicit framework adapter, register it after init:
+
+```bash
+boundline adapter add speckit --workspace .
+boundline adapter show --workspace . --json
+```
+
+The adapter JSON report surfaces the compatibility line, declared supported
+transports, stage overrides, hook subscriptions, and config-completeness state
+before `plan` or `run` tries to hand off a stage.
+
 ## 🛠️ Key Commands
 
 | Command | What it does |
@@ -45,6 +56,7 @@ boundline run
 | `boundline run` | Execute the next pending step in the plan. |
 | `boundline status` | Check the current session status and next actions. |
 | `boundline inspect` | View detailed execution traces and evidence. |
+| `boundline adapter show --json` | Inspect adapter compatibility, transports, and config readiness. |
 | `boundline index status` | Report derived-index lifecycle state for local semantic retrieval. |
 | `boundline index doctor` | Diagnose tracked, stale, corrupt, or degraded derived-index state. |
 

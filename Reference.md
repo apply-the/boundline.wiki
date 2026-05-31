@@ -45,6 +45,9 @@ boundline inspect --workspace <workspace>
 boundline config show --workspace <workspace> --scope effective
 boundline config show --workspace <workspace> --scope workspace
 boundline config set-canon --workspace <workspace> --mode-selection auto-confirm
+boundline adapter add speckit --workspace <workspace>
+boundline adapter show --workspace <workspace> --json
+boundline adapter remove --workspace <workspace>
 ```
 
 ### Workflows
@@ -118,6 +121,10 @@ Important trace and status fields can include:
 - `verification_strategy`
 - `route_owner`
 - `route_config_projection`
+- `framework_adapter_status`
+- `framework_adapter_execution_source`
+- `framework_adapter_supported_transports`
+- `framework_adapter_config_state`
 - `loaded_packs`
 - `skipped_packs`
 - `catalog_validation_findings`

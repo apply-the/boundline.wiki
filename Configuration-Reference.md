@@ -91,6 +91,27 @@ Assistant setup has two parts:
 Package folders expose commands. Routing decides which runtime or model owns a
 delivery slot. They are related but not the same.
 
+## Framework Adapter Selection
+
+Framework adapter selection is workspace-local config, but operators should
+manage it through the adapter commands instead of raw key edits:
+
+```bash
+boundline adapter add speckit --workspace <workspace>
+boundline adapter show --workspace <workspace> --json
+boundline adapter remove --workspace <workspace>
+```
+
+Use `adapter show --json` to inspect the persisted selection, config
+completeness, declared supported transports, stage override claims, hook
+subscriptions, and compatibility metadata before running `plan` or `run`.
+
+When required adapter fields are missing, `adapter add --non-interactive`
+blocks before activation and reports the missing field keys plus the recovery
+command. If an already selected adapter later returns a blocked preflight,
+Boundline keeps that pre-claim boundary explicit through the recorded fallback
+reason.
+
 ## Canon Preferences
 
 Canon preferences are part of config when governed delivery is expected:
@@ -138,6 +159,8 @@ Use these defaults unless there is a clear reason not to:
 - inspect effective routing before blaming an assistant package
 - treat blocked context, failed validation, and blocked governance as real stop
   conditions
+- keep framework adapters opt-in and inspect `supported_transports` plus config
+  completeness before treating an adapter as runnable
 
 ## Advanced Context And Semantic Acceleration
 

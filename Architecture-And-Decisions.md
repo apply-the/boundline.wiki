@@ -81,6 +81,21 @@ The same runtime now owns the derived semantic index lifecycle under
 `manifest.json`, explicit `boundline index ...` commands, and lightweight
 stale-mark hook behavior when the operator opts in.
 
+## Framework Adapter Boundary
+
+Framework adapters extend the runtime without replacing it.
+
+- Boundline remains the orchestrator and the default execution path.
+- One workspace may select one adapter or none.
+- The host owns capability validation, config persistence, routing decisions,
+  and operator-visible status or inspect output.
+- Adapters only own the stages they explicitly declare and successfully claim.
+
+The V1 wire contract stays bounded to one-shot trusted local subprocess
+commands, UTF-8 JSON over stdin/stdout, one standard success or error envelope
+on stdout, optional structured stderr copied into traces only as enrichment,
+and no graceful shutdown or persistent transport lifecycle.
+
 ## Runtime Families
 
 Boundline currently ships two runtime-owned algorithm families:
